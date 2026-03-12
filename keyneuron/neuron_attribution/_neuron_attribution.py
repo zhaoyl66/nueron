@@ -26,10 +26,7 @@ class NeuronAtrribution:
         model_name: str = "meta-llama/Llama-2-7b-chat-hf",
         option_letters: List[str] = ["A", "B", "C", "D"]
     ):
-        try:
-            self.model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=torch.float16, device_map="auto")
-        finally:
-            self.model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=torch.float32, device_map="auto")
+        self.model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=torch.float16, device_map="auto")
         
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
 
